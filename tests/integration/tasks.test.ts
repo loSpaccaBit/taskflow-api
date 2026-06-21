@@ -3,40 +3,34 @@ import { buildApp } from '../../src/app.js';
 
 describe('Tasks', () => {
   let app: Awaited<ReturnType<typeof buildApp>>;
-  let accessToken: string;
 
   beforeAll(async () => {
     app = await buildApp();
-  });
-
-  beforeEach(async () => {
-    await app.inject({
-      method: 'POST',
-      url: '/auth/register',
-      payload: {
-        email: 'taskuser@example.com',
-        password: 'password123',
-        name: 'Task User',
-      },
-    });
-
-    const login = await app.inject({
-      method: 'POST',
-      url: '/auth/login',
-      payload: {
-        email: 'taskuser@example.com',
-        password: 'password123',
-      },
-    });
-
-    accessToken = JSON.parse(login.body).accessToken;
   });
 
   afterAll(async () => {
     await app.close();
   });
 
+  async function loginUser(email: string, password: string): Promise<string> {
+    await app.inject({
+      method: 'POST',
+      url: '/auth/register',
+      payload: { email, password, name: 'Task User' },
+    });
+
+    const login = await app.inject({
+      method: 'POST',
+      url: '/auth/login',
+      payload: { email, password },
+    });
+
+    return JSON.parse(login.body).accessToken;
+  }
+
   it('creates a task', async () => {
+    const accessToken = await loginUser('create@example.com', 'password123');
+
     const response = await app.inject({
       method: 'POST',
       url: '/tasks',
@@ -51,6 +45,8 @@ describe('Tasks', () => {
   });
 
   it('lists tasks with pagination', async () => {
+    const accessToken = await loginUser('list@example.com', 'password123');
+
     await app.inject({
       method: 'POST',
       url: '/tasks',
@@ -78,6 +74,8 @@ describe('Tasks', () => {
   });
 
   it('filters tasks by status', async () => {
+    const accessToken = await loginUser('filter@example.com', 'password123');
+
     await app.inject({
       method: 'POST',
       url: '/tasks',
@@ -97,6 +95,8 @@ describe('Tasks', () => {
   });
 
   it('searches tasks by title', async () => {
+    const accessToken = await loginUser('search@example.com', 'password123');
+
     await app.inject({
       method: 'POST',
       url: '/tasks',
@@ -116,6 +116,8 @@ describe('Tasks', () => {
   });
 
   it('updates a task', async () => {
+    const accessToken = await loginUser('update@example.com', 'password123');
+
     const created = await app.inject({
       method: 'POST',
       url: '/tasks',
@@ -135,6 +137,8 @@ describe('Tasks', () => {
   });
 
   it('deletes a task', async () => {
+    const accessToken = await loginUser('delete@example.com', 'password123');
+
     const created = await app.inject({
       method: 'POST',
       url: '/tasks',
