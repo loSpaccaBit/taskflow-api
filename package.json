@@ -1,0 +1,81 @@
+{
+  "name": "taskflow-api",
+  "version": "0.1.0",
+  "description": "Production-ready REST API with authentication, RBAC, caching and automated tests.",
+  "type": "module",
+  "main": "dist/index.js",
+  "author": "Francesco Nocerino <YOUR-EMAIL@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loSpaccaBit/taskflow-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/loSpaccaBit/taskflow-api/issues"
+  },
+  "homepage": "https://github.com/loSpaccaBit/taskflow-api#readme",
+  "keywords": [
+    "nodejs",
+    "typescript",
+    "fastify",
+    "rest-api",
+    "postgresql",
+    "redis",
+    "jwt",
+    "drizzle-orm",
+    "docker"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/db/seed.ts",
+    "db:studio": "drizzle-kit studio",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "type-check": "tsc --noEmit",
+    "test": "TEST_USE_MOCK=${TEST_USE_MOCK:-true} JWT_ACCESS_SECRET=test-access-secret JWT_REFRESH_SECRET=test-refresh-secret vitest run",
+    "test:watch": "TEST_USE_MOCK=${TEST_USE_MOCK:-true} JWT_ACCESS_SECRET=test-access-secret JWT_REFRESH_SECRET=test-refresh-secret vitest"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.0",
+    "@fastify/helmet": "^12.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "@fastify/swagger": "^9.0.0",
+    "@fastify/swagger-ui": "^5.0.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "drizzle-orm": "^0.35.0",
+    "drizzle-zod": "^0.5.1",
+    "fastify": "^5.0.0",
+    "fastify-type-provider-zod": "^4.0.0",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.0",
+    "pino-pretty": "^11.3.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.3",
+    "@eslint/js": "^9.13.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/ioredis-mock": "^8.2.7",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.7.0",
+    "@types/pg": "^8.11.10",
+    "drizzle-kit": "^0.26.0",
+    "eslint": "^9.13.0",
+    "ioredis-mock": "^8.13.1",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.11.0",
+    "vitest": "^2.1.0"
+  }
+}
