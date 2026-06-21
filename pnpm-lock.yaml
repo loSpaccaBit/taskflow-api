@@ -9,8 +9,8 @@ dependencies:
     specifier: ^10.0.0
     version: 10.1.0
   '@fastify/helmet':
-    specifier: ^12.0.0
-    version: 12.0.1
+    specifier: ^13.0.2
+    version: 13.0.2
   '@fastify/rate-limit':
     specifier: ^10.0.0
     version: 10.3.0
@@ -1080,11 +1080,11 @@ packages:
     resolution: {integrity: sha512-JqDochHFqXs3C3Ml3gOY58zM7OqO9ENqPo0UqAjAjH8L01fRZqwX9iLeX34//kiJubF7r2ZQHtBRU36vONbLlw==}
     dev: false
 
-  /@fastify/helmet@12.0.1:
-    resolution: {integrity: sha512-kkjBcedWwdflRThovGuvN9jB2QQLytBqArCFPdMIb7o2Fp0l/H3xxYi/6x/SSRuH/FFt9qpTGIfJz2bfnMrLqA==}
+  /@fastify/helmet@13.0.2:
+    resolution: {integrity: sha512-tO1QMkOfNeCt9l4sG/FiWErH4QMm+RjHzbMTrgew1DYOQ2vb/6M1G2iNABBrD7Xq6dUk+HLzWW8u+rmmhQHifA==}
     dependencies:
       fastify-plugin: 5.1.0
-      helmet: 7.2.0
+      helmet: 8.2.0
     dev: false
 
   /@fastify/merge-json-schemas@0.2.1:
@@ -2501,9 +2501,9 @@ packages:
     engines: {node: '>=8'}
     dev: true
 
-  /helmet@7.2.0:
-    resolution: {integrity: sha512-ZRiwvN089JfMXokizgqEPXsl2Guk094yExfoDXR0cBYWxtBbaSww/w+vT4WEJsBW2iTUi1GgZ6swmoug3Oy4Xw==}
-    engines: {node: '>=16.0.0'}
+  /helmet@8.2.0:
+    resolution: {integrity: sha512-DRgTIUgnWcJ62KyarxxziuqYxKGnR6Rgg19BlbucN/dpmJbl1XOit6qvoOX0ZT+HhWe5OUVhU/a1zpGyc1xA0Q==}
+    engines: {node: '>=18.0.0'}
     dev: false
 
   /help-me@5.0.0:
