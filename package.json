@@ -51,7 +51,7 @@
     "@fastify/swagger-ui": "^5.0.0",
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.4.5",
-    "drizzle-orm": "^0.35.0",
+    "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.5.1",
     "fastify": "^5.0.0",
     "fastify-type-provider-zod": "^4.0.0",
