@@ -10,6 +10,7 @@ export default defineConfig({
     environment: 'node',
     setupFiles: ['./tests/setup.ts'],
     pool: 'forks',
+    fileParallelism: false,
   },
   resolve: {
     alias: {
